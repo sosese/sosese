@@ -8,6 +8,7 @@ Une ligne par `deploy.sh` ou rollback (RUNBOOK §3.2, §4).
 
 | Date | En ligne | Précédente | Remarque |
 |---|---|---|---|
+| 2026-12-13 | `v0.13` | `v0.12` | textes et mentions légales ; vérifications de `deploy.sh` OK, production identique au tag (RUNBOOK §8) |
 | 2026-10-27 | `v0.12` | `v0.11` | correctif de sécurité Node.js 22.23.3 → 22.23.4 ; vérifications de `deploy.sh` OK, formulaire de contact vérifié en production |
 | 2026-10-09 | `v0.11` | `v0.10` | envois plus rapides |
 | 2026-10-09 | `v0.10` | `v0.9` | questionnaire vérifié en production |
@@ -17,16 +18,13 @@ Une ligne par `deploy.sh` ou rollback (RUNBOOK §3.2, §4).
 
 ## Non publié
 
-- Textes alignés sur les contrats remis aux clients : plus de remise du code, de données qui resteraient en Europe ni
-  d'arrêt à chaque étape (Confiance, « Sous le capot », FAQ, À propos, pied de page). Règle dans `DESIGN.md`, « Copy ».
-- Construction annoncée en 4 à 12 semaines ; ce que l'assistant garde et sa façon de calculer un prix sont dits tels
-  quels (Méthode, Confiance, FAQ).
-- Mentions légales et confidentialité remplies.
+Rien.
 
 ## Versions
 
 | Tag | Date | Contenu |
 |---|---|---|
+| `v0.13` | 2026-12-13 | textes alignés sur les contrats clients : ce qui est remis (accès, mode d'emploi, méthode, réglages, rapports), lieu d'hébergement, maintenance, essai de dix jours ouvrés, construction en 4 à 12 semaines, ce que l'assistant garde, calcul des prix (règle dans `DESIGN.md`, « Copy ») ; mentions légales et confidentialité sans champ « à compléter » |
 | `v0.12` | 2026-10-27 | **sécurité** : image de base épinglée sur `node:22.23.4-alpine` (failles Node.js du 21/10/2026, dont CVE-2026-111497, RCE dans le décodeur Brotli, probablement atteignable par les corps de requête compressés en `br`) ; documentation resserrée, composants et CSS non utilisés supprimés ; logo client optimisé (69 → 42 ko) ; actions GitHub à jour (Node 24) |
 | `v0.11` | 2026-10-09 | envois plus rapides : accusé de réception après la réponse, connexion SMTP gardée ouverte |
 | `v0.10` | 2026-10-08 | site « moins geek » : voix en « je », offre en trois assistants, témoignage de Jason, sobriété visuelle, planche du protocole ; `deploy.sh` accepte les préversions |
