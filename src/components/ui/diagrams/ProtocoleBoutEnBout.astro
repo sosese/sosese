@@ -70,12 +70,13 @@ const coche = "m3 8.4 3.4 3.4L13 5";
 <div class="protocole flex flex-col gap-3" data-protocole>
   <p class="sr-only">
     Schéma générique du protocole, en treize temps, sans exemple. Trois conteneurs : ce qui tourne
-    chez le client, ce qui tourne sur le serveur MCP, ce qui tourne chez l'éditeur du logiciel. Chez
-    le client : la demande en langage naturel, puis le modèle de langage avec son skill chargé dans
-    son contexte, puis le client MCP. Le skill intervient trois fois : il décompose la demande en
-    sous-objectifs, il évalue chaque retour pour décider s'il est suffisant ou s'il faut refaire, et
-    il enchaîne puis synthétise. Sur le serveur : la résolution de l'outil dans le registre des
-    outils exposés, l'authentification qui signe l'appel avec un jeton que le modèle ne voit jamais,
+    chez le client, sur son poste et ses comptes, ce qui tourne sur le serveur MCP, ce qui tourne
+    chez l'éditeur du logiciel. Chez le client : la demande en langage naturel, puis le modèle de
+    langage avec son skill chargé dans son contexte, puis le client MCP. Le skill intervient trois
+    fois : il décompose la demande en sous-objectifs, il évalue chaque retour pour décider s'il est
+    suffisant ou s'il faut refaire, et il enchaîne puis synthétise. Sur le serveur : la résolution
+    de l'outil dans le registre des outils exposés, l'authentification qui signe l'appel avec un
+    jeton que le modèle ne voit jamais,
     l'adaptateur qui traduit un outil en plusieurs routes de l'API, et la normalisation qui remet le
     résultat au format du protocole. Chez l'éditeur : l'API du logiciel et ses routes, chacune
     vérifiant le jeton. L'objet qui circule change de nature à chaque traversée : intention, plan,
@@ -109,7 +110,7 @@ const coche = "m3 8.4 3.4 3.4L13 5";
         <div class="boite boite--client">
           <span class="tete">
             <b>Chez le client</b>
-            <i>son poste, son réseau</i>
+            <i>son poste, ses comptes</i>
           </span>
 
           <div class="bloc bloc--demande">

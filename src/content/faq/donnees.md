@@ -2,6 +2,6 @@
 question: Mes données sortent-elles de l'entreprise ?
 ordre: 4
 ---
-Vos données sont traitées et hébergées dans l'Union européenne, et ne servent jamais à entraîner une IA.
+Oui, en partie. L'assistant lit ce qu'il lui faut et tourne sur un compte à votre nom, chez un éditeur qui peut être américain. Ce qui le relie à vos logiciels est hébergé dans l'UE, ou chez l'hébergeur de votre choix.
 
-Pour chaque tâche, j'écris quelles informations l'assistant consulte, où, et par quel service.
+Rien ne sert à entraîner une IA. Pour chaque tâche, j'écris quelles informations sont consultées, où, et par quels services, y compris ceux que j'utilise pendant la construction.

@@ -17,7 +17,11 @@ Une ligne par `deploy.sh` ou rollback (RUNBOOK §3.2, §4).
 
 ## Non publié
 
-Rien.
+- Textes alignés sur les contrats remis aux clients : plus de remise du code, de données qui resteraient en Europe ni
+  d'arrêt à chaque étape (Confiance, « Sous le capot », FAQ, À propos, pied de page). Règle dans `DESIGN.md`, « Copy ».
+- Construction annoncée en 4 à 12 semaines ; ce que l'assistant garde et sa façon de calculer un prix sont dits tels
+  quels (Méthode, Confiance, FAQ).
+- Mentions légales et confidentialité remplies.
 
 ## Versions
 

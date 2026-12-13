@@ -11,12 +11,14 @@ const accord = ["envoyer un message à un client", "créer un devis dans votre l
 // « il » = l'assistant, nommé en tête du chapeau (la section est trop loin de l'offre pour reprendre
 // le pronom sans le renommer). « données » au sens de vie privée : exception assumée à la liste noire.
 // Quatre cartes, pas cinq : la grille `lg:grid-cols-4` ne tient qu'à quatre. « Aucun entraînement »
-// rejoint la carte mémoire (on scanne les titres, c'est donc le titre qui doit porter les deux), « code »
-// et « réversibilité » fusionnent, et la place libérée accueille le périmètre d'accès (2026-09-19).
+// rejoint la carte mémoire (on scanne les titres, c'est donc le titre qui doit porter les deux), accès
+// et propriété partagent la dernière, et la place libérée accueille le périmètre d'accès (2026-09-19).
+// Mémoire, lieu et propriété suivent les contrats remis aux clients : ni « il ne reste rien », ni données
+// qui resteraient en Europe, ni code promis (DESIGN.md, « Copy »).
 const engagements = [
   {
-    titre: "Rien de mémorisé, rien de réutilisé",
-    texte: "La tâche finie, il ne reste rien, et rien ne sert à entraîner une IA. Ce qu'il retient — vos règles, vos préférences — c'est vous qui le décidez, et vous pouvez l'effacer.",
+    titre: "Gardé sur vos comptes, jamais réutilisé",
+    texte: "L'assistant garde vos règles, vos échanges et le suivi client que vous lui confiez. Vous pouvez tout effacer. Rien ne sert à entraîner une IA.",
     icone: '<path d="M12 3 5 6v5c0 4.5 3 8.5 7 10 4-1.5 7-5.5 7-10V6l-7-3Z"/><path d="m9 12 2 2 4-4"/>',
   },
   {
@@ -25,14 +27,14 @@ const engagements = [
     icone: '<path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/><path d="m9 13 2 2 4-4"/>',
   },
   {
-    titre: "Vos données ne quittent pas l'Europe",
-    texte: "Elles sont traitées et stockées dans l'Union européenne, chez des hébergeurs que je vous nomme.",
+    titre: "Vous savez où vont vos données",
+    texte: "Ce qui relie l'assistant à vos logiciels est hébergé dans l'UE, ou chez l'hébergeur de votre choix. L'assistant tourne chez un éditeur qui peut être américain. Je vous donne leurs noms.",
     icone: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>',
   },
   {
-    titre: "Vous pouvez reprendre la main",
-    texte: "Le code, les comptes et les accès sont à votre nom, et le mode d'emploi est livré avec. Votre équipe, ou quelqu'un d'autre, peut prendre la suite.",
-    icone: '<path d="M4 9h13l-3-3M20 15H7l3 3"/>',
+    titre: "Les clés restent chez vous",
+    texte: "Les comptes sont à votre nom, les accès et le mode d'emploi vous sont remis. La méthode, les réglages et les rapports faits pour vous sont à vous.",
+    icone: '<circle cx="8" cy="16" r="4"/><path d="M10.8 13.2 20 4M15 9l2.5 2.5M18 6l2.5 2.5"/>',
   },
 ];
 ---
@@ -40,7 +42,7 @@ const engagements = [
 <section id="confiance" aria-labelledby="confiance-titre" class="py-(--section-y)">
   <div class="container-site flex flex-col gap-12">
     <SectionHeading id="confiance-titre" eyebrow="Confiance" title="Vos données restent les vôtres">
-      L'assistant lit ce qu'il faut. Il n'en garde rien. Il n'envoie rien sans vous.
+      L'assistant lit ce qu'il faut. Ce qu'il garde reste sur vos comptes. Il n'envoie rien sans vous.
     </SectionHeading>
 
     <Figure label="Qui décide quoi" caption="La même règle vaut pour tout ce que je construis.">
