@@ -7,7 +7,6 @@ import { legal, site } from "../config/site";
 const manquants = Object.entries({
   "raison sociale": legal.raisonSociale,
   "forme juridique": legal.formeJuridique,
-  capital: legal.capital,
   adresse: legal.adresse,
   SIRET: legal.siret,
   RCS: legal.rcs,
@@ -35,7 +34,7 @@ if (!import.meta.env.DEV && manquants.length) {
         <dt>Raison sociale</dt>
         <dd>{legal.raisonSociale ?? <ACompleter label="raison sociale" />}</dd>
         <dt>Forme juridique</dt>
-        <dd>{legal.formeJuridique ?? <ACompleter label="forme juridique" />}{legal.capital && `, capital de ${legal.capital}`}</dd>
+        <dd>{legal.formeJuridique ?? <ACompleter label="forme juridique" />}</dd>
         <dt>Siège</dt>
         <dd>{legal.adresse ?? <ACompleter label="adresse du siège" />}</dd>
         <dt>SIRET</dt>

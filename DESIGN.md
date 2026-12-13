@@ -257,8 +257,23 @@ qui suspend aussi les transitions via `getAnimations`).
   englobe papier et téléphone. Pages légales : passage au « je » seulement, jamais de changement de sens juridique.
 - **Un seul nom : « l'assistant ».** « il » seulement si « l'assistant » vient d'être nommé ; dans le cas client,
   « il » désigne Jason.
-- **Règles ≠ données** : *il garde vos règles, pas vos données*. Ne jamais écrire qu'il « apprend de vos documents ».
+- **Ce que l'assistant garde** : les règles du client, leurs échanges et le suivi client qu'il lui confie, sur les
+  comptes du client, qui peut tout effacer. Jamais « il n'en reste rien » ni « pas vos données ». Ne jamais écrire
+  qu'il « apprend de vos documents ».
 - **Pas de promesse d'impossibilité** : la garantie tient à la validation humaine (« votre oui »), pas au modèle.
+- **Promesses alignées sur les contrats remis aux clients** (un client lit le site avant de signer) :
+  - *Code* : jamais promis, ni « propriétaire », ni « quelqu'un d'autre peut reprendre ». Les accès et le mode d'emploi
+    sont remis ; la méthode, les réglages et les rapports faits pour le client sont à lui ; le code commun reste à
+    sosese, sous licence d'utilisation.
+  - *Lieu* : « hébergé dans l'UE, ou chez l'hébergeur de votre choix » pour ce qui relie l'assistant aux logiciels, et
+    pour rien d'autre. Jamais « vos données ne quittent pas l'Europe » : l'assistant tourne chez son éditeur, qui peut
+    être américain. Ni « souverain », ni « 100 % RGPD ».
+  - *Suite* : maintenance légère obligatoire quand l'assistant est relié au logiciel de gestion ou tient le suivi
+    client, facultative sinon, sans prix affiché. Jamais « arrêter à chaque étape » : la commande est ferme, la garantie
+    est l'essai de dix jours ouvrés avant le solde.
+  - *Délai* : construction « de 4 à 12 semaines », selon ce qui est choisi. Jamais « 4 semaines » tout court.
+  - *Prix* : l'assistant calcule avec les tarifs et les règles du client, réglé pour ne pas en inventer ; la garantie
+    reste la validation. Jamais « il ne calcule jamais un prix ».
 - Pro-activité seulement adossée à un mécanisme réel (heure fixe, seuil).
 - Un argument, un seul endroit. Exception : « accès limités au strict nécessaire », énoncé dans le bandeau et
   argumenté dans Confiance.

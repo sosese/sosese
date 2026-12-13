@@ -2,6 +2,6 @@
 question: Qu'est-ce que l'assistant retient de mes données ?
 ordre: 5
 ---
-Rien par défaut. Il ouvre ce dont il a besoin pour la tâche en cours, et une fois la tâche finie, il n'en reste rien.
+Ce dont il a besoin pour travailler : vos règles, votre façon de rédiger, l'historique de vos échanges avec lui. S'il tient votre suivi client, il garde aussi la liste de vos affaires et un résumé de vos emails, pas leur texte.
 
-Ce que vous voulez qu'il retienne — vos règles, vos préférences, votre façon de rédiger — vous le lui dites, et vous pouvez le lui retirer.
+Tout cela reste sur vos comptes, et vous pouvez l'effacer.

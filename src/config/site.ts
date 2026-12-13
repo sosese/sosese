@@ -14,29 +14,33 @@ export const site = {
 type Texte = string | null;
 
 export const legal = {
-  raisonSociale: null as Texte,
-  formeJuridique: null as Texte,
-  capital: null as Texte,
-  adresse: null as Texte,
-  siret: null as Texte,
-  rcs: null as Texte,
-  tvaIntracom: null as Texte,
-  directeurPublication: null as Texte,
+  // Entrepreneur individuel : son nom suivi de « EI » tient lieu de raison sociale. Ni capital, ni RCS.
+  raisonSociale: "Joris Chamvoux EI (nom commercial : Sosese)" as Texte,
+  formeJuridique: "Entrepreneur individuel (EI)" as Texte,
+  // Un domicile, publié avec l'accord explicite de Joris (2026-12-13).
+  adresse: "52, Sente à My, Appartement 7, 57000 Metz" as Texte,
+  siret: "132 003 807 00014" as Texte,
+  rcs: "Non concerné (activité libérale)" as Texte,
+  tvaIntracom: "Non applicable, franchise en base (art. 293 B du CGI)" as Texte,
+  directeurPublication: "Joris Chamvoux" as Texte,
+  // Confirmé par Joris (2026-12-13). Nom et adresse : société qui contracte avec les clients de l'UE, d'après les
+  // conditions de service de Hostinger. Téléphone : registre RIPE, ses pages de contact n'en affichent pas.
   hebergeur: {
-    nom: null as Texte,
-    adresse: null as Texte,
-    telephone: null as Texte,
+    nom: "Hostinger International Limited" as Texte,
+    adresse: "61 Lordou Vironos, 6023 Larnaca, Chypre" as Texte,
+    telephone: "+370 645 03378" as Texte,
   },
+  // Les MX de sosese.tech sont chez Hostinger, dont la page d'aide « Hostinger Mail data location » donne ces pays.
   prestataireEmail: {
     nom: "Hostinger" as Texte,
-    localisation: null as Texte,
+    localisation: "boîtes mail hébergées en France ou en Allemagne" as Texte,
   },
   // À VALIDER : durée recommandée par la CNIL pour des prospects (3 ans après le dernier contact).
   dureeConservation: "3 ans à compter du dernier échange",
   // Journal d'accès Traefik (/var/log/traefik/access.log sur le VPS : IP, date, chemin, statut),
   // lu par CrowdSec. Durée = rotation logrotate hebdomadaire × 26 sur le VPS : les deux doivent rester alignées.
   dureeJournauxTechniques: "6 mois" as Texte,
-  miseAJour: "7 octobre 2026",
+  miseAJour: "13 décembre 2026",
 };
 
 export const personne = null as null | {
