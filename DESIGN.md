@@ -365,6 +365,8 @@ Tolérées, à ne pas étendre :
 23. **La police de secours n'a pas les largeurs d'Inter** : un bloc centré à largeur en `ch` bouge à l'arrivée de la
     police (CLS 0,005–0,012 sur `/questionnaire`, en réseau bridé seulement ; non corrigé, décision de l'humain).
     → Un bloc centré qui doit rester immobile ne prend pas de largeur en `ch`. Tester en bloquant les `.woff2`.
+24. **Tailwind lit aussi les fichiers non suivis** du dépôt : un rapport HTML oublié à la racine ajoute des règles au
+    CSS local, dont le nom change. → Ne comparer à la production qu'un build fait dans une copie propre (RUNBOOK §8).
 
 ## Anti-patterns
 - Dégradés multicolores, emojis dans l'interface, WebGL, `backdrop-filter` sur mobile.
