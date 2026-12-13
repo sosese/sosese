@@ -5,7 +5,6 @@
 set -Eeuo pipefail
 
 IMAGE="ghcr.io/sosese/sosese"
-VPS="root@186.241.17.83"
 
 rouge=$'\e[31m'; vert=$'\e[32m'; gras=$'\e[1m'; neutre=$'\e[0m'
 etape()   { printf '\n%s▸ %s%s\n' "$gras" "$*" "$neutre"; }
@@ -130,11 +129,10 @@ ok "Image $IMAGE:$tag publiée"
 autre=$(git diff "$tag_prec" "$tag" -- compose.yml | grep -E '^[-+] ' | grep -vE "^[-+] +image: " || true)
 if [[ -n $autre ]]; then
   printf '\n%s⚠ compose.yml a changé au-delà du tag depuis %s :%s\n%s\n' "$rouge" "$tag_prec" "$neutre" "$autre"
-  echo "  Le copier sur le VPS AVANT de déployer : scp compose.yml $VPS:/srv/sosese/compose.yml"
+  echo "  Le copier sur le VPS AVANT de déployer (RUNBOOK §3.6)."
 fi
 cat <<EOF
 
-${gras}Mise en production :${neutre}
-  ssh $VPS
-  /srv/sosese/deploy.sh $tag
+${gras}Mise en production${neutre}, depuis ~/Admin/VPS (RUNBOOK §3.2) :
+  ssh sosese /srv/sosese/deploy.sh $tag
 EOF

@@ -115,17 +115,20 @@ gh run watch
 
 ## 3. Déployer — `deploy.sh` sur le VPS
 
+Le VPS se joint par l'alias `sosese`, qui ne marche que depuis `~/Admin/VPS` (règles dans le `CLAUDE.md` de ce dossier).
+
 ### 3.1 Installer ou mettre à jour le script
 À chaque modification de `scripts/deploy-vps.sh` sur `main` (la copie du VPS n'est pas versionnée) :
 ```bash
-scp scripts/deploy-vps.sh root@186.241.17.83:/srv/sosese/deploy.sh
-ssh root@186.241.17.83 chmod 700 /srv/sosese/deploy.sh
+cd ~/Admin/VPS
+scp ~/dev/sosese/scripts/deploy-vps.sh sosese:/srv/sosese/deploy.sh
+ssh sosese chmod 700 /srv/sosese/deploy.sh
 ```
 
 ### 3.2 Déployer
 ```bash
-ssh root@186.241.17.83
-/srv/sosese/deploy.sh v0.12      # vX.Y ou préversion vX.Y-suffixe ; < 1 min
+cd ~/Admin/VPS
+ssh sosese /srv/sosese/deploy.sh v0.13      # vX.Y ou préversion vX.Y-suffixe ; < 1 min
 ```
 Le script : verrou → `docker pull` **avant** de toucher à quoi que ce soit (tag absent = arrêt, production intacte) →
 remplace la seule ligne `image:` (sauvegarde `compose.yml.precedent`), `docker compose config --quiet` (jamais sans
@@ -134,19 +137,22 @@ via Traefik ; échec = **rollback automatique**) → vérifications non bloquant
 Extrabat 200) → nettoyage des seules images `sosese` (en ligne + 3 plus récentes, préversions gardées).
 
 Après : tester le site et un envoi réel de formulaire, vérifier la synchro (§8), **consigner dans `CHANGELOG.md`**.
+`deploy.sh` n'écrit pas la trace du serveur : trace, inventaire et journal se tiennent dans `~/Admin/VPS`.
 Snapshot Hostinger avant toute intervention sur l'infrastructure (Traefik, réseaux, volumes), pas pour un changement de tag.
 
 ### 3.6 À la main (secours)
 ```bash
-scp compose.yml root@186.241.17.83:/srv/sosese/compose.yml     # poste local, main à jour
-cd /srv/sosese && docker compose config --quiet && docker compose pull && docker compose up -d   # VPS
+cd ~/Admin/VPS && scp ~/dev/sosese/compose.yml sosese:/srv/sosese/compose.yml     # poste local, main à jour
+ssh sosese                                                                         # puis, sur le VPS :
+cd /srv/sosese && docker compose config --quiet && docker compose pull && docker compose up -d
 docker compose ps && docker compose logs web    # "healthy" ; « SMTP : connexion et authentification vérifiées »
 curl https://sosese.tech/api/health
 ```
 
 ## 4. Rollback
 ```bash
-/srv/sosese/deploy.sh v0.11      # tag précédent, affiché à la fin de chaque déploiement ; image en cache, quelques secondes
+cd ~/Admin/VPS
+ssh sosese /srv/sosese/deploy.sh v0.12      # tag précédent, affiché à la fin de chaque déploiement ; image en cache, quelques secondes
 ```
 Puis publier une version corrective depuis `main` (dont `compose.yml` désigne encore la version retirée) et consigner
 le rollback dans `CHANGELOG.md`.
@@ -189,7 +195,8 @@ docker compose config       # sans --quiet (affiche les secrets)
 Faisable par une session Claude Code (requêtes HTTP publiques uniquement).
 ```bash
 git fetch --all --tags && git status -sb && grep image: compose.yml
-git checkout <tag> && npm ci && npm run build
+copie=$(mktemp -d) && git archive <tag> | tar -x -C "$copie"     # copie propre : DESIGN.md, piège 24
+cd "$copie" && npm ci && npm run build
 cd dist && for f in $(find _astro -type f); do
   [ "$(curl -s https://sosese.tech/$f | sha256sum)" = "$(sha256sum < $f)" ] && echo "ok $f" || echo "DIFFÉRENT $f"
 done
